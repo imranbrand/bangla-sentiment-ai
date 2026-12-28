@@ -51,6 +51,30 @@
         <div class="error-state" id="error-state" hidden></div>
       </div>
     </section>
+    <section class="bulk-section panel" aria-labelledby="bulk-title">
+      <div class="panel-heading">
+        <div><span class="step">03</span><h2 id="bulk-title">Bulk comment analyzer</h2></div>
+        <span class="live-tag">BATCH ANALYSIS</span>
+      </div>
+      <p class="bulk-intro">Paste multiple customer comments or reviews. Put each comment on a new line to analyze them together.</p>
+      <label class="sr-only" for="bulk-input">Multiple comments, one per line</label>
+      <textarea id="bulk-input" class="bulk-textarea" maxlength="12000" placeholder="পণ্যটি অনেক ভালো লেগেছে।&#10;ডেলিভারি অনেক দেরি হয়েছে।&#10;আজ পণ্যটি হাতে পেয়েছি।"></textarea>
+      <div class="input-meta"><span id="bulk-count">0 comments · 12,000 characters max</span><button class="text-button" id="bulk-clear" type="button">Clear comments</button></div>
+      <div class="bulk-actions"><button class="analyze-btn" id="bulk-analyze" type="button"><span>Analyze all comments</span><span class="arrow">→</span></button><button class="text-button export-btn" id="export-csv" type="button" disabled>↓ Export CSV</button></div>
+      <div class="bulk-progress" id="bulk-progress" hidden><div class="loader"></div><span id="bulk-progress-text">Preparing model…</span></div>
+      <div class="bulk-error" id="bulk-error" role="alert" hidden></div>
+      <div id="bulk-results" class="bulk-results" hidden>
+        <div class="bulk-summary" aria-live="polite">
+          <div class="summary-tile"><span>Total comments</span><b id="bulk-total">0</b></div>
+          <div class="summary-tile positive-tile"><span>Positive</span><b id="bulk-positive">0 · 0%</b></div>
+          <div class="summary-tile negative-tile"><span>Negative</span><b id="bulk-negative">0 · 0%</b></div>
+          <div class="summary-tile neutral-tile"><span>Neutral / Other</span><b id="bulk-neutral">0 · 0%</b></div>
+        </div>
+        <div class="bulk-bar" aria-label="Sentiment distribution"><span id="bulk-positive-bar"></span><span id="bulk-negative-bar"></span><span id="bulk-neutral-bar"></span></div>
+        <div class="bulk-table-wrap"><table class="bulk-table"><thead><tr><th>Comment</th><th>Prediction</th><th>Score</th></tr></thead><tbody id="bulk-rows"></tbody></table></div>
+        <p class="bulk-disclaimer">These are model predictions, not verified facts. Bengali-specific accuracy has not been benchmarked; review results before making business decisions.</p>
+      </div>
+    </section>
     <section class="info-grid">
       <article class="info-card"><span class="info-icon">⌘</span><h3>Real ML inference</h3><p>Predictions come from a pretrained multilingual transformer, not hand-written keyword rules.</p></article>
       <article class="info-card"><span class="info-icon">বাংলা</span><h3>Bengali testing</h3><p>You can test Bengali text here, but the model card does not publish a Bengali-specific benchmark. Treat Bangla predictions as experimental.</p></article>
