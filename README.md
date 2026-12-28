@@ -15,6 +15,9 @@
 - **In-browser inference** — analysis runs in the browser after the model and runtime have loaded.
 - **Responsive UI** — a dark interface designed for desktop and mobile screens.
 - **Example inputs** — try sample text to explore the interface.
+- **Bulk comment analysis** — analyze up to 30 newline-separated comments in one batch.
+- **Sentiment summary** — compare Positive, Negative, and Neutral/Other totals and percentages.
+- **CSV export** — download per-comment predictions and model scores for further review.
 
 ## Tech stack
 
@@ -29,7 +32,8 @@
 1. Open the live application.
 2. Enter Bengali or English text, or choose an example.
 3. Wait for the model to load on the first visit.
-4. Run the analysis and review the predicted sentiment and confidence information.
+4. For one text, run the single-text analysis. For multiple comments, paste one comment per line in **Bulk comment analyzer** (up to 30 at a time).
+5. Review the sentiment totals, percentages, and individual predictions. Export the batch as CSV if needed.
 
 **First-load note:** The browser may need to download the model and runtime the first time you use the app. This can take time depending on your connection and device.
 
