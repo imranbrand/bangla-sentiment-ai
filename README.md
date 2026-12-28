@@ -37,6 +37,19 @@
 
 **First-load note:** The browser may need to download the model and runtime the first time you use the app. This can take time depending on your connection and device.
 
+## Manual smoke test
+
+A five-comment Bengali batch was run in the live interface to check that batch inference and result rendering work. The observed output was:
+
+| Metric | Observed result |
+|---|---:|
+| Total comments | 5 |
+| Positive | 3 (60%) |
+| Negative | 2 (40%) |
+| Neutral / Other | 0 (0%) |
+
+The interface also displayed an individual prediction and score for each comment. These are **observed model outputs from one small manual test**, not ground-truth labels or an accuracy evaluation. In particular, a neutral-sounding delivery-status sentence was classified as Positive, illustrating why predictions should be reviewed.
+
 ## Run locally
 
 The project is a static browser app. Because it uses JavaScript ES modules, serve it over HTTP instead of opening the HTML file directly.
